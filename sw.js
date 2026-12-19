@@ -1,5 +1,5 @@
 /* EXAM ARENA Service Worker - four-mock release */
-const CACHE_NAME = 'exam-arena-four-mock-v1-20261219';
+const CACHE_NAME = 'exam-arena-four-mock-v3-20261219';
 const CORE_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
