@@ -87,10 +87,15 @@ function showDowngrade(before,after){const a=rankInfo(before),b=rankInfo(after),
 
 function playPromotionSound(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C();[523.25,659.25,783.99].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(.0001,c.currentTime+i*.13);g.gain.exponentialRampToValueAtTime(.12,c.currentTime+i*.13+.03);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+i*.13+.24);o.connect(g);g.connect(c.destination);o.start(c.currentTime+i*.13);o.stop(c.currentTime+i*.13+.25)});setTimeout(()=>c.close(),900)}catch(e){}}
 $('promoClose').onclick=()=>$('promoOverlay').classList.remove('show');$('promoSound').onclick=()=>{rankSoundOn=!rankSoundOn;$('promoSound').textContent=`音效：${rankSoundOn?'開':'關'}`};
+// 四模固定欄位識別：mock1／mock2／mock3／mock4；內部沿用 m1～m4，避免改動既有模考資料鍵。
 const mockDefinitions=[
+ // mock1：一模
  {id:'m1',name:'第一次模考（一模）',date:'2026-09-08',range:'2026/9/8–9/9'},
+ // mock2：二模
  {id:'m2',name:'第二次模考（二模）',date:'2026-12-23',range:'2026/12/23–12/24'},
+ // mock3：三模
  {id:'m3',name:'第三次模考（三模）',date:'2027-02-18',range:'2027/2/18–2/19'},
+ // mock4：四模
  {id:'m4',name:'第四次模考（四模）',date:'2027-04-15',range:'2027/4/15–4/16'}
 ];
 const gradeOrder={'C':0,'B':1,'B+':2,'B++':3,'A':4,'A+':5,'A++':6};
